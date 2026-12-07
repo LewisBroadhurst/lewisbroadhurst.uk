@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://lewisbroadhurst-dev.vercel.app';
+export const SITE_URL = 'https://lewisbroadhurst.uk';
 
 export const site = {
 	name: 'Lewis Broadhurst',
