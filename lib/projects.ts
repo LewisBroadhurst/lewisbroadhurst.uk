@@ -108,6 +108,76 @@ export const projects: Project[] = [
 		],
 	},
 	{
+		slug: 'in-office',
+		name: 'In Office',
+		tagline: 'Desk booking and office attendance for hybrid teams: see who’s in before you go in.',
+		kind: 'Product · founder-engineer',
+		year: '2026',
+		role: 'Solo, from zero to production',
+		status: 'Live',
+		links: [{ label: 'inoffice.uk', href: 'https://inoffice.uk' }],
+		stack: [
+			'Next.js 16',
+			'TypeScript',
+			'FastAPI',
+			'Postgres',
+			'SQLAlchemy 2',
+			'Alembic',
+			'Tailwind 4',
+			'TanStack Query',
+			'React Three Fiber',
+			'Vercel',
+			'GitHub Actions',
+		],
+		outcomes: [
+			'A week view of who’s going in, where and when, for every office and team, with live desk availability per office.',
+			'Desk booking in one tap: one booking per person per day, and an office can never go over its capacity.',
+			'Private workspaces with owner, admin and member roles, teams linked to offices, and invite links that can be reset or turned off.',
+			'Passwordless sign-in with an email code or link, Google or GitHub.',
+		],
+		problem: [
+			'Hybrid teams lose the point of going in when nobody else does. The question each morning is simple, “who’s in today?”, but the answer usually lives in a chat thread or a spreadsheet nobody updates.',
+			'In Office had to answer it at a glance, stop an office from being overbooked, and keep each company’s attendance private to its own people.',
+		],
+		decisions: [
+			{
+				title: 'The browser only talks to one origin',
+				body: 'Next.js serves the pages and proxies /api to FastAPI, so the session cookie is first-party and there is no CORS to configure. Every state-changing request must carry an Origin that matches the site.',
+			},
+			{
+				title: 'The last desk can’t be taken twice',
+				body: 'Booking locks the office row in Postgres before counting what’s taken, so two people racing for the last desk can’t both get it. One booking per person per day is a database constraint, not a hope.',
+			},
+			{
+				title: 'Sessions and codes are stored hashed',
+				body: 'Sessions are random tokens kept only as SHA-256 hashes, in a __Host- cookie. Sign-in codes expire in 15 minutes with limited attempts, and email links need a click to complete, so mail scanners can’t use them up.',
+			},
+			{
+				title: 'Every query is scoped to a workspace',
+				body: 'Each read and write is checked against the workspaces the user belongs to. Asking for someone else’s returns 404, so a workspace can’t be found by guessing its address.',
+			},
+		],
+		diagram: {
+			caption: 'The browser talks to Next.js only; FastAPI sits behind its /api proxy.',
+			stages: [
+				{ label: 'Browser', nodes: [{ title: 'Reader', note: 'Week view, booking, 3D landing page' }] },
+				{ label: 'Web', nodes: [{ title: 'Next.js', note: 'Pages, SEO, /api proxy' }] },
+				{
+					label: 'API',
+					nodes: [
+						{ title: 'FastAPI', note: 'Auth, workspaces, planning' },
+						{ title: 'Email', note: 'Sign-in codes and links' },
+					],
+				},
+				{ label: 'Store', nodes: [{ title: 'Postgres', note: 'SQLAlchemy 2 · Alembic migrations' }] },
+			],
+		},
+		differently: [
+			'Run the tests against Postgres, not only in-memory SQLite. The row lock that guards the last desk only exists on Postgres, so the test suite can’t exercise it; today CI only checks that the migrations apply and roll back there.',
+			'Write the guides alongside the product. They are the main way new teams find it, and each one is added to the sitemap automatically.',
+		],
+	},
+	{
 		slug: 'crypto-charts',
 		name: 'Crypto Charts',
 		tagline: 'Free live crypto charts with drawing tools, indicators, replay, and Python backtests that run in your own browser.',
