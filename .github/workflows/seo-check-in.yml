@@ -4,7 +4,7 @@ name: SEO check-in
 # GitHub emails a reminder to look at Search Console and update the changelog.
 on:
   schedule:
-    - cron: "17 8 1,15 * *"
+    - cron: '17 8 1,15 * *'
   workflow_dispatch:
 
 permissions:
