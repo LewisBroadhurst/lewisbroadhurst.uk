@@ -25,6 +25,9 @@ export function SiteFooter() {
 					<Link href="/work-with-me" className="transition-colors hover:text-foreground">
 						Work with me
 					</Link>
+					<a href="https://meanderweb.uk" className="transition-colors hover:text-foreground">
+						Meander Web, my web studio
+					</a>
 				</div>
 				<ul className="flex items-center gap-1">
 					{socials.map(({ label, href, Icon }) => (
