@@ -1,0 +1,12 @@
+---
+import Layout from '@/src/layouts/Layout.astro';
+import { HomePage } from '@/src/views/HomePage';
+import { loadShippingRecord } from '@/lib/github/load';
+import { loadProjectFacts } from '@/lib/live/load';
+
+const [facts, record] = await Promise.all([loadProjectFacts(), loadShippingRecord()]);
+---
+
+<Layout ogImage="home" ogImageAlt="Lewis Broadhurst, full-stack product engineer">
+	<HomePage facts={facts} record={record} />
+</Layout>

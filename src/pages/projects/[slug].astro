@@ -1,0 +1,22 @@
+---
+import type { GetStaticPaths } from 'astro';
+
+import Layout from '@/src/layouts/Layout.astro';
+import { ProjectPage } from '@/src/views/ProjectPage';
+import { projects, type Project } from '@/lib/projects';
+
+export const getStaticPaths = (() =>
+	projects.map(project => ({ params: { slug: project.slug }, props: { project } }))) satisfies GetStaticPaths;
+
+const { project } = Astro.props as { project: Project };
+---
+
+<Layout
+	title={`${project.name}: case study`}
+	description={project.tagline}
+	ogImage={`projects/${project.slug}`}
+	ogImageAlt="Project case study by Lewis Broadhurst"
+	ogType="article"
+>
+	<ProjectPage project={project} />
+</Layout>

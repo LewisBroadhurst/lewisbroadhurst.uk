@@ -1,20 +1,14 @@
-'use client';
-
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-
 import { cn } from '@big-shared/ui/cn';
 import { nav } from '@/lib/site';
 
-export function SiteNav() {
-	const pathname = usePathname();
+export function SiteNav({ pathname }: { pathname: string }) {
 	return (
 		<ul className="flex items-center gap-1 sm:gap-2">
 			{nav.map(item => {
 				const active = pathname.startsWith(item.match);
 				return (
 					<li key={item.href} className={item.match === '/how-i-build' ? 'hidden sm:block' : undefined}>
-						<Link
+						<a
 							href={item.href}
 							aria-current={active ? 'page' : undefined}
 							className={cn(
@@ -23,7 +17,7 @@ export function SiteNav() {
 							)}
 						>
 							{item.label}
-						</Link>
+						</a>
 					</li>
 				);
 			})}

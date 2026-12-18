@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 import { GitHubIcon, LinkedInIcon, MediumIcon, YouTubeIcon } from '@/components/brand-icons';
 import { Container } from '@/components/ui';
 import { site } from '@/lib/site';
@@ -19,12 +17,12 @@ export function SiteFooter() {
 					<span>
 						© {new Date().getFullYear()} {site.name}
 					</span>
-					<Link href="/how-i-build" className="transition-colors hover:text-foreground sm:hidden">
+					<a href="/how-i-build" className="transition-colors hover:text-foreground sm:hidden">
 						How I build
-					</Link>
-					<Link href="/work-with-me" className="transition-colors hover:text-foreground">
+					</a>
+					<a href="/work-with-me" className="transition-colors hover:text-foreground">
 						Work with me
-					</Link>
+					</a>
 					<a href="https://meanderweb.uk" className="transition-colors hover:text-foreground">
 						Meander Web, my web studio
 					</a>

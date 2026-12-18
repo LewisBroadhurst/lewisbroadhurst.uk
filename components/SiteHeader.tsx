@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { ArrowDownTrayIcon } from '@heroicons/react/20/solid';
 
 import { Button } from '@big-shared/ui/button';
@@ -7,16 +6,16 @@ import { SiteNav } from '@/components/SiteNav';
 import { Container } from '@/components/ui';
 import { site } from '@/lib/site';
 
-export function SiteHeader() {
+export function SiteHeader({ pathname }: { pathname: string }) {
 	return (
 		<header className="sticky top-0 z-40 border-b border-border-faint bg-background/80 backdrop-blur-md">
 			<Container className="flex h-14 items-center justify-between gap-3">
-				<Link href="/" className="flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground">
+				<a href="/" className="flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground">
 					<span className="grid size-7 place-items-center rounded-md border border-border bg-card font-mono text-xs text-brand">LB</span>
 					<span className="hidden md:inline">{site.name}</span>
-				</Link>
+				</a>
 				<nav aria-label="Main" className="flex items-center gap-1 sm:gap-3">
-					<SiteNav />
+					<SiteNav pathname={pathname} />
 					<a
 						href={site.links.github}
 						target="_blank"

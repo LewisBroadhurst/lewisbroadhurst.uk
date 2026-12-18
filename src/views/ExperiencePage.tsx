@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { ArrowDownTrayIcon, DocumentTextIcon } from '@heroicons/react/16/solid';
 
 import { Button } from '@big-shared/ui/button';
@@ -6,16 +5,7 @@ import { Chips, Container, HeroGlow, Label, SectionHeading } from '@/components/
 import { education, roles, skills } from '@/lib/experience';
 import { site } from '@/lib/site';
 
-const description = 'Four years building trading and portfolio tools at Citi, Vanguard and Mahi Markets. The work timeline, skills and CV.';
-
-export const metadata: Metadata = {
-	title: 'Experience',
-	description,
-	alternates: { canonical: '/experience' },
-	openGraph: { title: `Experience · ${site.name}`, description, url: '/experience' },
-};
-
-export default function ExperiencePage() {
+export function ExperiencePage() {
 	return (
 		<>
 			<section className="relative isolate">
