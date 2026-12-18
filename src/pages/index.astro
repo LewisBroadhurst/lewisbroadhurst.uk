@@ -10,3 +10,50 @@ const [facts, record] = await Promise.all([loadProjectFacts(), loadShippingRecor
 <Layout ogImage="home" ogImageAlt="Lewis Broadhurst, full-stack product engineer">
 	<HomePage facts={facts} record={record} />
 </Layout>
+
+<script>
+	const chart = document.querySelector<HTMLElement>('[data-shipping]');
+	if (chart) {
+		const weeks = JSON.parse(chart.dataset.shipping!) as { label: string; total: number; prs: number }[];
+		const stage = chart.querySelector<HTMLElement>('[data-stage]')!;
+		const buttons = Array.from(stage.querySelectorAll('button'));
+		const [date, counts] = chart.querySelectorAll('output span');
+		let active = buttons.findIndex(b => b.ariaPressed === 'true');
+		let update = (i: number) => {
+			void i;
+		};
+		function select(i: number) {
+			if (i === active || !weeks[i]) return;
+			buttons[active].ariaPressed = 'false';
+			active = i;
+			buttons[i].ariaPressed = 'true';
+			const w = weeks[i];
+			date.textContent = w.label;
+			counts.textContent = w.total + ' contributions · ' + w.prs + ' PRs merged';
+			update(i);
+		}
+		buttons.forEach((b, i) => {
+			b.onfocus = b.onclick = () => select(i);
+			b.onkeydown = e => {
+				if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') buttons[i + (e.key === 'ArrowRight' ? 1 : -1)]?.focus();
+			};
+		});
+		stage.onpointermove = stage.onpointerdown = e =>
+			select(Math.floor(((e.clientX - stage.getBoundingClientRect().left) / stage.clientWidth) * weeks.length));
+		const observer = new IntersectionObserver(
+			async ([entry]) => {
+				if (!entry.isIntersecting) return;
+				observer.disconnect();
+				try {
+					const { mount } = await import('../../components/shippingScene');
+					update = await mount(stage, weeks, active);
+					update(active);
+				} catch {
+					/* Keep the static chart and week controls. */
+				}
+			},
+			{ rootMargin: '500px 0px' },
+		);
+		observer.observe(chart);
+	}
+</script>
