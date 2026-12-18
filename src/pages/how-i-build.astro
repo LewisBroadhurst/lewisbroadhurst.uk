@@ -1,0 +1,16 @@
+---
+import Layout from '@/src/layouts/Layout.astro';
+import { HowIBuildPage } from '@/src/views/HowIBuildPage';
+import { loadShippingRecord } from '@/lib/github/load';
+
+const record = await loadShippingRecord();
+---
+
+<Layout
+	title="How I build"
+	description="How one engineer ships a product’s worth of work: written specs, parallel Claude Code sessions, a pull request per feature, and CI that decides."
+	ogImage="how-i-build"
+	ogImageAlt="How Lewis Broadhurst builds with Claude Code"
+>
+	<HowIBuildPage record={record} />
+</Layout>

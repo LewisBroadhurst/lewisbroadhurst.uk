@@ -1,14 +1,9 @@
-import 'server-only';
-
 import { lastPushed, npmLatest, shortlistLeaders, type LiveFact } from './facts';
-
-const HOUR = 3600;
 
 async function getJson(url: string, headers: Record<string, string> = {}): Promise<{ status: number; json: unknown } | null> {
 	try {
 		const res = await fetch(url, {
 			headers: { 'User-Agent': 'portfolio-site', ...headers },
-			next: { revalidate: HOUR },
 			signal: AbortSignal.timeout(4000),
 		});
 		return { status: res.status, json: await res.json().catch(() => null) };

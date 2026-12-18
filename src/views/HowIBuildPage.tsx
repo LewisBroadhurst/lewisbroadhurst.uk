@@ -1,25 +1,10 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/16/solid';
 
 import { Button } from '@big-shared/ui/button';
 import { Card } from '@big-shared/ui/card';
 import { Container, HeroGlow, Label, SectionHeading } from '@/components/ui';
-import { loadShippingRecord } from '@/lib/github/load';
+import type { LoadedShippingRecord } from '@/lib/github/load';
 import { summarise } from '@/lib/github/shipping';
-import { site } from '@/lib/site';
-
-export const revalidate = 3600;
-
-const description =
-	'How one engineer ships a product’s worth of work: written specs, parallel Claude Code sessions, a pull request per feature, and CI that decides.';
-
-export const metadata: Metadata = {
-	title: 'How I build',
-	description,
-	alternates: { canonical: '/how-i-build' },
-	openGraph: { title: `How I build · ${site.name}`, description, url: '/how-i-build' },
-};
 
 const fmt = new Intl.NumberFormat('en-GB');
 
@@ -42,8 +27,8 @@ const steps = [
 	},
 ];
 
-export default async function HowIBuildPage() {
-	const summary = summarise((await loadShippingRecord()).candles);
+export function HowIBuildPage({ record }: { record: LoadedShippingRecord }) {
+	const summary = summarise(record.candles);
 	const stats = [
 		{ label: 'Pull requests merged', value: fmt.format(summary.mergedPRs), note: `in the last ${summary.weeks} weeks` },
 		{
@@ -104,10 +89,10 @@ export default async function HowIBuildPage() {
 					</SectionHeading>
 					<div className="flex flex-wrap gap-2">
 						<Button asChild size="lg" variant="default">
-							<Link href="/projects/crypto-charts">
+							<a href="/projects/crypto-charts">
 								Crypto Charts case study
 								<ArrowRightIcon className="size-4" aria-hidden="true" />
-							</Link>
+							</a>
 						</Button>
 						<Button asChild size="lg">
 							<a href="https://github.com/LewisBroadhurst/cryptocharts/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noreferrer">
@@ -115,7 +100,7 @@ export default async function HowIBuildPage() {
 							</a>
 						</Button>
 						<Button asChild size="lg">
-							<Link href="/#shipping">Shipping record</Link>
+							<a href="/#shipping">Shipping record</a>
 						</Button>
 					</div>
 				</section>

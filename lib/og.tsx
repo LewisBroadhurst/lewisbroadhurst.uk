@@ -1,8 +1,21 @@
-import { ImageResponse } from 'next/og';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+import { Resvg } from '@resvg/resvg-js';
+import satori from 'satori';
 
 /** Share cards in StratDeck's minimal look: dark, one green glow, hairlines, calm type. */
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = 'image/png';
+
+const require = createRequire(import.meta.url);
+const font = (weight: 400 | 600) => ({
+	name: 'Geist',
+	weight,
+	style: 'normal' as const,
+	data: readFileSync(require.resolve(`@fontsource/geist/files/geist-latin-${weight}-normal.woff`)),
+});
+const fonts = [font(400), font(600)];
 
 const BG = '#0a0a0a';
 const FG = '#f5f5f5';
@@ -11,9 +24,10 @@ const MUTED = '#737373';
 const BRAND = '#34d399';
 const HAIRLINE = 'rgba(255,255,255,0.10)';
 
-export function shareImage({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle?: string }) {
-	return new ImageResponse(
-		<div style={{ width: '100%', height: '100%', display: 'flex', background: BG, position: 'relative', fontFamily: 'sans-serif' }}>
+/** A 1200×630 PNG, rendered at build time. */
+export async function shareImage({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle?: string }) {
+	const svg = await satori(
+		<div style={{ width: '100%', height: '100%', display: 'flex', background: BG, position: 'relative', fontFamily: 'Geist' }}>
 			<div
 				style={{
 					position: 'absolute',
@@ -56,6 +70,8 @@ export function shareImage({ eyebrow, title, subtitle }: { eyebrow: string; titl
 				</div>
 			</div>
 		</div>,
-		ogSize,
+		{ ...ogSize, fonts },
 	);
+	const png = new Resvg(svg, { fitTo: { mode: 'width', value: ogSize.width } }).render().asPng();
+	return new Response(new Uint8Array(png), { headers: { 'Content-Type': ogContentType } });
 }

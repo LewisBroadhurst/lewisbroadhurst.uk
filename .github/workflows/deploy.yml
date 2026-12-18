@@ -1,0 +1,38 @@
+name: Deploy
+
+# Builds the static site and deploys it to Cloudflare Workers. Runs on every push to main and once a day, so
+# the shipping record and the live facts on the project cards stay current.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CF_SEND_TELEMETRY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          # Read-only token with access to the private repos, so their PRs count in the shipping record.
+          # Without it the build uses data/shipping-snapshot.json.
+          GITHUB_TOKEN: ${{ secrets.SHIPPING_GITHUB_TOKEN }}
+          PUBLIC_GOOGLE_TAG_ID: AW-17970078577
+      - run: npx cf deploy ./dist --message "${{ github.event_name }} ${{ github.sha }}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

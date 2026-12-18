@@ -1,37 +1,12 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { ArrowLeftIcon, ArrowRightIcon, ArrowTopRightOnSquareIcon, CheckIcon } from '@heroicons/react/16/solid';
 
 import { Button } from '@big-shared/ui/button';
 import { Card } from '@big-shared/ui/card';
 import { ArchitectureDiagram } from '@/components/ArchitectureDiagram';
 import { Chips, Container, HeroGlow, Label, SectionHeading } from '@/components/ui';
-import { getProject, projects } from '@/lib/projects';
+import { projects, type Project } from '@/lib/projects';
 
-type Props = { params: Promise<{ slug: string }> };
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-	return projects.map(p => ({ slug: p.slug }));
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-	const project = getProject((await params).slug);
-	if (!project) return {};
-	const title = `${project.name}: case study`;
-	return {
-		title,
-		description: project.tagline,
-		alternates: { canonical: `/projects/${project.slug}` },
-		openGraph: { title, description: project.tagline, url: `/projects/${project.slug}`, type: 'article' },
-	};
-}
-
-export default async function ProjectPage({ params }: Props) {
-	const project = getProject((await params).slug);
-	if (!project) notFound();
+export function ProjectPage({ project }: { project: Project }) {
 	const index = projects.indexOf(project);
 	const next = projects[(index + 1) % projects.length];
 
@@ -40,13 +15,13 @@ export default async function ProjectPage({ params }: Props) {
 			<section className="relative isolate">
 				<HeroGlow />
 				<Container className="rise-in flex flex-col gap-5 pt-10 pb-12 sm:pt-14">
-					<Link
+					<a
 						href="/#projects"
 						className="flex w-fit items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
 					>
 						<ArrowLeftIcon className="size-3.5" aria-hidden="true" />
 						All projects
-					</Link>
+					</a>
 					<Label>{project.kind}</Label>
 					<h1 className="text-4xl leading-display font-semibold tracking-tight text-foreground sm:text-5xl">{project.name}</h1>
 					<p className="max-w-3xl text-lg text-subtle-foreground">{project.tagline}</p>
@@ -140,7 +115,7 @@ export default async function ProjectPage({ params }: Props) {
 					<Chips items={project.stack} />
 				</section>
 
-				<Link
+				<a
 					href={`/projects/${next.slug}`}
 					className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card px-5 py-4 transition-colors hover:border-border-strong"
 				>
@@ -149,7 +124,7 @@ export default async function ProjectPage({ params }: Props) {
 						<span className="mt-1 block text-lg font-semibold text-foreground">{next.name}</span>
 					</span>
 					<ArrowRightIcon className="size-5 text-brand transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-				</Link>
+				</a>
 			</Container>
 		</>
 	);

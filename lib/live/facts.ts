@@ -4,7 +4,7 @@
 
 export type LiveFact = { label: string; value: string; href?: string };
 
-const isTicker = (v: unknown): v is string => typeof v === 'string' && /^[A-Z0-9.\-]{1,12}$/.test(v);
+const isTicker = (v: unknown): v is string => typeof v === 'string' && /^[A-Z0-9.-]{1,12}$/.test(v);
 
 /**
  * StratDeck's /api/stocks/shortlist answers `{ orders: string[][] }`; the first order is the day's shortlist in

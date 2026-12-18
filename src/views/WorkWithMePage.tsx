@@ -1,19 +1,9 @@
-import type { Metadata } from 'next';
 import { CalendarDaysIcon } from '@heroicons/react/16/solid';
 
 import { Button } from '@big-shared/ui/button';
 import { Card } from '@big-shared/ui/card';
 import { Container, Label } from '@/components/ui';
 import { site } from '@/lib/site';
-
-const description = 'Mentoring for developers moving into finance, English lessons, and websites for small businesses, by arrangement.';
-
-export const metadata: Metadata = {
-	title: 'Work with me',
-	description,
-	alternates: { canonical: '/work-with-me' },
-	openGraph: { title: `Work with me · ${site.name}`, description, url: '/work-with-me' },
-};
 
 const CALENDLY = 'https://calendly.com/lewis1broadhurst/15min';
 
@@ -32,7 +22,7 @@ const offers = [
 	},
 ];
 
-export default function WorkWithMePage() {
+export function WorkWithMePage() {
 	return (
 		<Container className="flex flex-col gap-10 pt-14 sm:pt-20">
 			<div className="flex flex-col items-start gap-4">

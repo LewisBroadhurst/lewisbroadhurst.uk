@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/16/solid';
 
 import { Card } from '@big-shared/ui/card';
@@ -9,7 +8,7 @@ import type { Project } from '@/lib/projects';
 export function ProjectCard({ project, fact, index }: { project: Project; fact: LiveFact | null; index: number }) {
 	return (
 		<Card asChild padding="none" className="group transition-colors hover:border-border-strong">
-			<Link href={`/projects/${project.slug}`} className="flex h-full flex-col">
+			<a href={`/projects/${project.slug}`} className="flex h-full flex-col">
 				<div className="flex flex-1 flex-col gap-3 p-5">
 					<Label>
 						<span className="font-mono text-brand">{String(index + 1).padStart(2, '0')}</span> · {project.kind}
@@ -37,7 +36,7 @@ export function ProjectCard({ project, fact, index }: { project: Project; fact: 
 						<ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
 					</span>
 				</div>
-			</Link>
+			</a>
 		</Card>
 	);
 }

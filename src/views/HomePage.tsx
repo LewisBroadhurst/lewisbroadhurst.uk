@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { ArrowDownTrayIcon, ArrowRightIcon } from '@heroicons/react/16/solid';
 
 import { Button } from '@big-shared/ui/button';
@@ -7,16 +6,12 @@ import { ProjectCard } from '@/components/ProjectCard';
 import { ShippingChart } from '@/components/ShippingChart';
 import { Container, HeroGlow, Pill, SectionHeading } from '@/components/ui';
 import { roles } from '@/lib/experience';
-import { loadShippingRecord } from '@/lib/github/load';
-import { loadProjectFacts } from '@/lib/live/load';
+import type { LoadedShippingRecord } from '@/lib/github/load';
+import type { LiveFact } from '@/lib/live/facts';
 import { projects } from '@/lib/projects';
 import { site } from '@/lib/site';
 
-export const revalidate = 3600;
-
-export default async function HomePage() {
-	const [facts, record] = await Promise.all([loadProjectFacts(), loadShippingRecord()]);
-
+export function HomePage({ facts, record }: { facts: Record<string, LiveFact | null>; record: LoadedShippingRecord }) {
 	return (
 		<>
 			<section className="relative isolate">
@@ -68,9 +63,9 @@ export default async function HomePage() {
 				<section aria-labelledby="shipping">
 					<SectionHeading id="shipping" title="Shipping record">
 						What that looks like week by week.{' '}
-						<Link href="/how-i-build" className="text-brand hover:underline">
+						<a href="/how-i-build" className="text-brand hover:underline">
 							How I build
-						</Link>{' '}
+						</a>{' '}
 						explains the workflow behind it.
 					</SectionHeading>
 					<ShippingChart record={record} />
@@ -96,10 +91,10 @@ export default async function HomePage() {
 					</ol>
 					<div className="mt-5 flex flex-wrap gap-2">
 						<Button asChild>
-							<Link href="/experience">
+							<a href="/experience">
 								Full experience
 								<ArrowRightIcon className="size-3.5" aria-hidden="true" />
-							</Link>
+							</a>
 						</Button>
 						<Button asChild variant="ghost">
 							<a href={site.cvPath} download>

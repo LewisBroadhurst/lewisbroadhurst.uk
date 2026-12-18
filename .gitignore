@@ -3,10 +3,11 @@ node_modules
 .pnp
 .pnp.js
 
-# next.js & production
-.next/
-out/
-build/
+# astro & cloudflare
+dist/
+.astro/
+.cloudflare/
+.wrangler/
 
 # testing
 coverage/
@@ -25,12 +26,8 @@ npm-debug.log*
 .env*.local
 .env
 
-# vercel
-.vercel
-
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 # JetBrains
 .idea/**
