@@ -21,12 +21,10 @@ async function stratdeckFact(): Promise<LiveFact | null> {
 	return leaders ? { label: 'Shortlist', value: leaders.join(' · '), href: 'https://www.stratdeck.uk' } : null;
 }
 
-async function npmFact(): Promise<LiveFact> {
-	const res = await getJson('https://registry.npmjs.org/@big-shared%2fui');
+async function npmFact(name: string): Promise<LiveFact | null> {
+	const res = await getJson(`https://registry.npmjs.org/${name.replace('/', '%2f')}`);
 	const version = res ? npmLatest(res.status, res.json) : null;
-	return version
-		? { label: 'On npm', value: `v${version}`, href: 'https://www.npmjs.com/package/@big-shared/ui' }
-		: { label: 'npm', value: 'Publishing soon' };
+	return version ? { label: 'On npm', value: `v${version}`, href: `https://www.npmjs.com/package/${name}` } : null;
 }
 
 async function repoFact(repo: string): Promise<LiveFact | null> {
@@ -37,11 +35,12 @@ async function repoFact(repo: string): Promise<LiveFact | null> {
 
 /** One live fact per project slug, or null where its source didn't answer. */
 export async function loadProjectFacts(): Promise<Record<string, LiveFact | null>> {
-	const [stratdeck, cryptoCharts, ui, acropolis] = await Promise.all([
+	const [stratdeck, raptor, cryptoCharts, ui, acropolis] = await Promise.all([
 		stratdeckFact(),
+		npmFact('@big-shared/raptor'),
 		repoFact('LewisBroadhurst/cryptocharts'),
-		npmFact(),
+		npmFact('@big-shared/ui'),
 		repoFact('LewisBroadhurst/acropolis-rising'),
 	]);
-	return { stratdeck, 'crypto-charts': cryptoCharts, 'big-shared-ui': ui, 'acropolis-rising': acropolis };
+	return { stratdeck, raptor, 'crypto-charts': cryptoCharts, 'big-shared-ui': ui, 'acropolis-rising': acropolis };
 }

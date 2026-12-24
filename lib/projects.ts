@@ -108,6 +108,67 @@ export const projects: Project[] = [
 		],
 	},
 	{
+		slug: 'raptor',
+		name: 'Raptor',
+		tagline: 'A smaller React and router for the browser half of a Next.js site: 51% less JavaScript on StratDeck, with no code changes.',
+		kind: 'Open source · package',
+		year: '2026',
+		role: 'Solo, built with Claude Opus 5.6',
+		status: 'Experimental',
+		links: [
+			{ label: 'GitHub', href: 'https://github.com/LewisBroadhurst/raptor' },
+			{ label: 'npm', href: 'https://www.npmjs.com/package/@big-shared/raptor' },
+		],
+		stack: ['React 19', 'Next.js 16', 'Preact', 'JavaScript', 'React Server Components', 'Playwright', 'GitHub Actions'],
+		outcomes: [
+			'JavaScript for an average StratDeck page drops from 191 KB to 94 KB gzipped, measured on a production build. The live site still runs React.',
+			'Between 21% and 68% less on five open-source Next.js sites, from a small blog to large admin dashboards.',
+			'One command to install and one to undo. The site’s own code stays the same.',
+			'59 checks compare it with real React in Chromium and WebKit, on every Next.js release from 16.5.',
+		],
+		problem: [
+			'Every Next.js site sends React and Next’s router to the browser before any of its own code. On a light page, that’s most of the JavaScript a visitor downloads.',
+			'I wanted to see how much of it a site really needs, without asking anyone to rewrite theirs. That meant copying React’s behaviour closely enough that other people’s components and libraries can’t tell the difference.',
+		],
+		decisions: [
+			{
+				title: 'Only the browser half changes',
+				body: 'The server and next dev keep the real React. Raptor replaces what visitors download, so pages are still rendered by the code Next was built for, and undoing it is one command and a rebuild.',
+			},
+			{
+				title: 'Start from Preact, write the router',
+				body: 'The library is a fork of Preact, taught to read React Server Components and to attach to a page in parts. It’s 16 KB, where the react-dom file it replaces is 73 KB. The router is new, and fetches a built page as one file.',
+			},
+			{
+				title: 'React itself is the spec',
+				body: 'Each check runs the same steps on the same site, once with React and once with Raptor, and compares the results. The known gaps, such as view transition animations, are listed in the README.',
+			},
+			{
+				title: 'Tested on sites I didn’t write',
+				body: 'A script opens every page of five open-source sites in both versions, presses the controls, follows the links and lists what differs. It runs each week and whenever Raptor’s code changes.',
+			},
+		],
+		diagram: {
+			caption: 'The server keeps React; only what the browser downloads changes.',
+			stages: [
+				{ label: 'Your site', nodes: [{ title: 'Next.js app', note: 'App Router, 16.5 or newer' }] },
+				{ label: 'Install', nodes: [{ title: 'npx @big-shared/raptor', note: 'Replaces files inside Next' }] },
+				{ label: 'Build', nodes: [{ title: 'next build', note: 'As usual' }] },
+				{
+					label: 'Runs',
+					nodes: [
+						{ title: 'Server', note: 'React, unchanged' },
+						{ title: 'Browser', note: 'Raptor’s library and router' },
+					],
+				},
+			],
+		},
+		differently: [
+			'Test on other people’s sites sooner. The last two I added found three bugs that my own site and tests had missed, including a crash with React Aria.',
+			'Copy Next’s rules for fetching pages ahead from the start. Raptor first fetched every linked page in full, which made one dashboard download more than it did with React.',
+		],
+	},
+	{
 		slug: 'in-office',
 		name: 'In Office',
 		tagline: 'Desk booking and office attendance for hybrid teams: see who’s in before you go in.',
