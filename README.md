@@ -3,7 +3,7 @@
 Lewis Broadhurst's portfolio: projects as case studies, a live shipping record from GitHub, the work timeline and CV.
 
 Astro 7, fully static, with React components rendered at build time (no client JavaScript), Tailwind 4 and `@big-shared/ui`, the
-design system shared with StratDeck and Crypto Charts. Hosted on Cloudflare Workers as static assets.
+design system shared with StratDeck. Hosted on Cloudflare Workers as static assets.
 
 ## Run it
 

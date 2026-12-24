@@ -35,12 +35,11 @@ async function repoFact(repo: string): Promise<LiveFact | null> {
 
 /** One live fact per project slug, or null where its source didn't answer. */
 export async function loadProjectFacts(): Promise<Record<string, LiveFact | null>> {
-	const [stratdeck, raptor, cryptoCharts, ui, acropolis] = await Promise.all([
+	const [stratdeck, raptor, ui, acropolis] = await Promise.all([
 		stratdeckFact(),
 		npmFact('@big-shared/raptor'),
-		repoFact('LewisBroadhurst/cryptocharts'),
 		npmFact('@big-shared/ui'),
 		repoFact('LewisBroadhurst/acropolis-rising'),
 	]);
-	return { stratdeck, raptor, 'crypto-charts': cryptoCharts, 'big-shared-ui': ui, 'acropolis-rising': acropolis };
+	return { stratdeck, raptor, 'big-shared-ui': ui, 'acropolis-rising': acropolis };
 }

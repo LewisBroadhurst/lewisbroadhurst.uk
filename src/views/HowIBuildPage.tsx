@@ -36,7 +36,7 @@ export function HowIBuildPage({ record }: { record: LoadedShippingRecord }) {
 			value: summary.busiestWeek ? `${summary.busiestWeek.mergedPRs} PRs` : '–',
 			note: 'merged, reviewed, deployed',
 		},
-		{ label: 'Products live', value: '3', note: 'StratDeck, Crypto Charts, Acropolis Rising' },
+		{ label: 'Products live', value: '3', note: 'StratDeck, In Office, Acropolis Rising' },
 	];
 
 	return (
@@ -85,17 +85,17 @@ export function HowIBuildPage({ record }: { record: LoadedShippingRecord }) {
 
 				<section>
 					<SectionHeading title="See it in the work">
-						Crypto Charts’ repo is public: its pull requests, CI runs and plan show the whole loop.
+						Raptor’s repo is public: its pull requests, tests and CI runs show the loop.
 					</SectionHeading>
 					<div className="flex flex-wrap gap-2">
 						<Button asChild size="lg" variant="default">
-							<a href="/projects/crypto-charts">
-								Crypto Charts case study
+							<a href="/projects/raptor">
+								Raptor case study
 								<ArrowRightIcon className="size-4" aria-hidden="true" />
 							</a>
 						</Button>
 						<Button asChild size="lg">
-							<a href="https://github.com/LewisBroadhurst/cryptocharts/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noreferrer">
+							<a href="https://github.com/LewisBroadhurst/raptor/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noreferrer">
 								Its merged pull requests
 							</a>
 						</Button>
