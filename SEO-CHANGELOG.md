@@ -12,6 +12,10 @@ Figures from Google Search Console, Performance (last 28 days, web) and Pages (i
 
 ## Changes
 
+### 2026-12-24
+
+- Raptor added as a case study, second on the home page.
+
 ### 2026-12-14
 
 - Favicon is now a real ICO (16, 32 and 48px) instead of a renamed PNG, plus a 192px `icon.png` and a 180px `apple-icon.png`, so Google can show the site icon in search results.
