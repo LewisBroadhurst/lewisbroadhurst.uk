@@ -43,7 +43,7 @@ export const projects: Project[] = [
 			'Claude API',
 			'Nx',
 			'Expo',
-			'Vercel',
+			'Cloudflare Workers',
 			'GitHub Actions',
 		],
 		outcomes: [
@@ -96,7 +96,7 @@ export const projects: Project[] = [
 				{
 					label: 'Readers',
 					nodes: [
-						{ title: 'Next.js site', note: 'Vercel · pages, share cards, email' },
+						{ title: 'Next.js site', note: 'Cloudflare · pages, share cards, email' },
 						{ title: 'Phone app', note: 'Expo · /api/mobile' },
 					],
 				},
@@ -242,47 +242,44 @@ export const projects: Project[] = [
 		slug: 'crypto-charts',
 		name: 'Crypto Charts',
 		tagline: 'Free live crypto charts with drawing tools, indicators, replay, and Python backtests that run in your own browser.',
-		kind: 'Product · open source to read',
+		kind: 'Product · part of StratDeck',
 		year: '2026',
 		role: 'Solo',
-		status: 'Live',
-		links: [
-			{ label: 'cryptocharts.stratdeck.uk', href: 'https://cryptocharts.stratdeck.uk' },
-			{ label: 'GitHub', href: 'https://github.com/LewisBroadhurst/cryptocharts' },
-		],
-		stack: ['Next.js 16', 'TypeScript', 'Lightweight Charts', 'Pyodide', 'Vitest', 'Playwright', 'Vercel', 'GitHub Actions'],
+		status: 'Live on StratDeck',
+		links: [{ label: 'stratdeck.uk/crypto/charts', href: 'https://www.stratdeck.uk/crypto/charts' }],
+		stack: ['Next.js 16', 'TypeScript', 'Lightweight Charts', 'Pyodide', 'Vitest', 'Playwright', 'Cloudflare Workers', 'GitHub Actions'],
 		outcomes: [
-			'Live charts straight from Kraken, with drawings, indicators and bar-by-bar replay.',
+			'Live charts straight from the exchange, with drawings, indicators and bar-by-bar replay.',
 			'Backtests written in Python, with numpy, that run in the reader’s own browser: no server cost, no queue.',
-			'Sign in with StratDeck to keep layouts, drawings and scripts across devices, without this site ever holding a secret.',
+			'A StratDeck account keeps layouts, drawings and scripts across devices. The charts are free without one.',
 			'Every coin’s link unfurls into its own share card.',
 		],
 		problem: [
 			'Charting sites keep backtesting behind a paid server, because running a stranger’s code is a cost and a security risk.',
-			'The aim was a free site with no running costs that could still run anyone’s Python safely, and stay within the exchanges’ terms and the UK’s crypto promotion rules.',
+			'The aim was a free tool with almost no running costs that could still run anyone’s Python safely, and stay within the exchanges’ terms and the UK’s crypto promotion rules.',
 		],
 		decisions: [
 			{
 				title: 'The browser talks straight to the exchange',
-				body: 'History and live bars come from Kraken’s public APIs in the reader’s browser. No server, no database and no API keys, so the first version had no secrets at all.',
+				body: 'History and live bars come from the exchange’s public APIs in the reader’s browser. The first version had no server, no database and no API keys, so it had no secrets at all.',
 			},
 			{
 				title: 'Python runs in a sandbox with its own origin',
-				body: 'Backtests run in Pyodide inside a frame served from its own origin, with a content security policy that lets it load Pyodide from this site and reach nothing else. A script can’t touch the page, its storage or the network.',
+				body: 'Backtests run in Pyodide inside a frame served from its own origin, with a content security policy that lets it load Pyodide from StratDeck and reach nothing else. A script can’t touch the page, the reader’s session or the network.',
 			},
 			{
-				title: 'Sign in with StratDeck, holding nothing',
-				body: 'The browser calls StratDeck directly with StratDeck’s own session cookie, which this site never sees. Accounts come for free and there is no key here to leak.',
+				title: 'Started apart, then folded in',
+				body: 'It began as its own app on its own domain. It moved to a StratDeck address first, then its pages became ordinary StratDeck pages, so there is one header, one sign-in and one deploy to look after.',
 			},
 			{
 				title: 'Checked the terms before writing code',
-				body: 'A short first phase read each exchange’s market-data terms and measured their history depth. Coinbase stays locked in the menu until it agrees to its prices being shown, and nothing on the site nudges anyone to trade.',
+				body: 'A short first phase read each exchange’s market-data terms and measured their history depth. Nothing on the charts nudges anyone to trade.',
 			},
 		],
 		diagram: {
-			caption: 'Everything runs in the reader’s browser; Vercel only serves files.',
+			caption: 'The charts and backtests run in the reader’s browser; StratDeck serves the pages and saves their work.',
 			stages: [
-				{ label: 'Exchange', nodes: [{ title: 'Kraken', note: 'REST history · WebSocket live' }] },
+				{ label: 'Exchange', nodes: [{ title: 'Public APIs', note: 'REST history · WebSocket live' }] },
 				{
 					label: 'Reader’s browser',
 					nodes: [
@@ -291,10 +288,10 @@ export const projects: Project[] = [
 					],
 				},
 				{
-					label: 'Services',
+					label: 'StratDeck',
 					nodes: [
-						{ title: 'StratDeck', note: 'Account · saved workspace' },
-						{ title: 'Vercel', note: 'Static pages, share cards' },
+						{ title: 'Pages', note: 'Charts, share cards, Pyodide' },
+						{ title: 'Account', note: 'Saved workspace' },
 					],
 				},
 			],
@@ -307,7 +304,7 @@ export const projects: Project[] = [
 	{
 		slug: 'big-shared-ui',
 		name: '@big-shared/ui',
-		tagline: 'The design tokens and UI primitives that make StratDeck, Crypto Charts and this site look like one family.',
+		tagline: 'The design tokens and UI primitives that make StratDeck and this site look like one family.',
 		kind: 'Design system · package',
 		year: '2026',
 		role: 'Solo',
@@ -315,7 +312,7 @@ export const projects: Project[] = [
 		links: [{ label: 'npm', href: 'https://www.npmjs.com/package/@big-shared/ui' }],
 		stack: ['Tailwind 4', 'CSS custom properties', 'React 19', 'TypeScript', 'class-variance-authority', 'Radix Slot'],
 		outcomes: [
-			'One palette change is one edit, picked up by every site that uses it. Crypto Charts is moving onto it next.',
+			'One palette change is one edit, picked up by every site that uses it.',
 			'Seventeen entry points (button, card, dialog, popover, tooltip and their styles), each importable on its own.',
 			'This site is built on it: the colours, type scale and the buttons and cards you’re looking at come from the package.',
 		],
@@ -355,8 +352,7 @@ export const projects: Project[] = [
 				{
 					label: 'Sites',
 					nodes: [
-						{ title: 'StratDeck', note: 'stratdeck.uk' },
-						{ title: 'Crypto Charts', note: 'Moving over next' },
+						{ title: 'StratDeck', note: 'Crypto Charts included' },
 						{ title: 'This portfolio', note: 'Tailwind 4' },
 					],
 				},

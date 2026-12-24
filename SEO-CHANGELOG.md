@@ -15,6 +15,7 @@ Figures from Google Search Console, Performance (last 28 days, web) and Pages (i
 ### 2026-12-24
 
 - Raptor added as a case study, second on the home page.
+- Crypto Charts links to stratdeck.uk/crypto/charts, its home now, instead of its old domain.
 
 ### 2026-12-14
 
